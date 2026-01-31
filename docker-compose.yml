@@ -1,0 +1,45 @@
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: expense-db
+    environment:
+      POSTGRES_DB: expense_db
+      POSTGRES_USER: expense
+      POSTGRES_PASSWORD: expense
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    container_name: expense-api
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://expense:expense@db:5432/expense_db
+      UPLOAD_DIR: /app/uploads
+    volumes:
+      - uploads:/app/uploads
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: expense-frontend
+    env_file: .env
+    environment:
+      API_BASE_URL: http://api:8000/api
+    ports:
+      - "8501:8501"
+    depends_on:
+      - api
+
+volumes:
+  db_data:
+  uploads:

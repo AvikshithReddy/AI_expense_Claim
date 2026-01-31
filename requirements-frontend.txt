@@ -1,0 +1,7 @@
+streamlit>=1.29.0
+plotly>=5.18.0
+requests>=2.31.0
+pandas>=2.1.0
+python-dateutil>=2.8.2
+pillow>=10.0.0
+pdf2image>=1.16.0
